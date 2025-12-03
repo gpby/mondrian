@@ -37,7 +37,7 @@ import java.util.*;
  * @author jhyde
  * @since May 24, 2007
  */
-abstract class MondrianOlap4jCellSet
+public abstract class MondrianOlap4jCellSet
     extends Execution
     implements CellSet
 {
@@ -259,15 +259,6 @@ abstract class MondrianOlap4jCellSet
             return;
         }
         this.closed = true;
-        final ProfileHandler profileHandler =
-            olap4jStatement.getProfileHandler();
-        if (profileHandler != null) {
-            final StringWriter stringWriter = new StringWriter();
-            final PrintWriter printWriter = new PrintWriter(stringWriter);
-            olap4jStatement.getQuery().explain(printWriter);
-            printWriter.close();
-            profileHandler.explain(stringWriter.toString(), getQueryTiming());
-        }
         if (this.result != null) {
             this.result.close();
         }
@@ -866,6 +857,10 @@ abstract class MondrianOlap4jCellSet
 
     public boolean isWrapperFor(Class<?> iface) throws SQLException {
         throw new UnsupportedOperationException();
+    }
+
+    public Query getQuery(){
+        return this.query;
     }
 }
 

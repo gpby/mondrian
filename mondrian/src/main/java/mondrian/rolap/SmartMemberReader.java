@@ -7,15 +7,13 @@
 // Copyright (C) 2001-2005 Julian Hyde
 // Copyright (C) 2004-2005 TONBELLER AG
 // Copyright (C) 2005-2017 Hitachi Vantara and others
+// Copyright (C) 2022-2025 Sergei Semenkov
 // All Rights Reserved.
 */
 
 package mondrian.rolap;
 
-import mondrian.olap.Access;
-import mondrian.olap.Id;
-import mondrian.olap.Member;
-import mondrian.olap.Util;
+import mondrian.olap.*;
 import mondrian.rolap.TupleReader.MemberBuilder;
 import mondrian.rolap.sql.MemberChildrenConstraint;
 import mondrian.rolap.sql.TupleConstraint;
@@ -46,6 +44,24 @@ import java.util.*;
 public class SmartMemberReader implements MemberReader {
     private final SqlConstraintFactory sqlConstraintFactory =
         SqlConstraintFactory.instance();
+
+    private boolean allMembersLoaded = false;
+
+    private boolean inProcess = false;
+    public void checkeLoadAllMembers() {
+        if (MondrianProperties.instance().LoadAllMembersToCache.get()
+                && !this.allMembersLoaded
+                && !inProcess
+        ) {
+            inProcess = true;
+            try {
+                getMembers();
+                this.allMembersLoaded = true;
+            } finally {
+                inProcess = false;
+            }
+        }
+    }
 
     /** access to <code>source</code> must be synchronized(this) */
     protected final MemberReader source;
@@ -148,6 +164,9 @@ public class SmartMemberReader implements MemberReader {
                 source.getMembersInLevel(
                     level, constraint);
             cacheHelper.putLevelMembersInCache(level, constraint, members);
+            if(constraint.equals(sqlConstraintFactory.getLevelMembersConstraint(null))) {
+                cacheHelper.setLevelAsCached(level);
+            }
             return members;
         }
     }
@@ -191,11 +210,17 @@ public class SmartMemberReader implements MemberReader {
         List<RolapMember> children,
         MemberChildrenConstraint constraint)
     {
+        checkeLoadAllMembers();
+
         synchronized (cacheHelper) {
             checkCacheStatus();
 
             List<RolapMember> missed = new ArrayList<RolapMember>();
             for (RolapMember parentMember : parentMembers) {
+                RolapLevel childLevel = (RolapLevel)parentMember.getLevel().getChildLevel();
+                if(childLevel != null && !this.cacheHelper.cachedLevels.contains(childLevel)) {
+                    this.getMembersInLevel(childLevel);
+                }
                 List<RolapMember> list =
                     cacheHelper.getChildrenFromCache(parentMember, constraint);
                 if (list == null) {

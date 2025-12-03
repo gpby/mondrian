@@ -6,6 +6,7 @@
 //
 // Copyright (C) 2003-2005 Julian Hyde
 // Copyright (C) 2005-2017 Hitachi Vantara
+// Copyright (C) 2025 Sergei Semenkov
 // All Rights Reserved.
 */
 
@@ -13,10 +14,10 @@ package mondrian.xmla;
 
 import mondrian.olap.Util;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 import org.olap4j.OlapConnection;
-import org.olap4j.impl.LcidLocale;
 import org.olap4j.metadata.Catalog;
 
 import java.sql.SQLException;
@@ -32,8 +33,8 @@ import java.util.regex.Pattern;
  * @see mondrian.xmla.RowsetDefinition
  * @since May 2, 2003
  */
-abstract class Rowset implements XmlaConstants {
-    protected static final Logger LOGGER = Logger.getLogger(Rowset.class);
+public abstract class Rowset implements XmlaConstants {
+    protected static final Logger LOGGER = LogManager.getLogger(Rowset.class);
 
     protected final RowsetDefinition rowsetDefinition;
     protected final Map<String, Object> restrictions;
@@ -42,7 +43,6 @@ abstract class Rowset implements XmlaConstants {
         new HashMap<String, String>();
     protected final XmlaRequest request;
     protected final XmlaHandler handler;
-    private final RowsetDefinition.Column[] restrictedColumns;
     protected final boolean deep;
 
     /**
@@ -104,9 +104,6 @@ abstract class Rowset implements XmlaConstants {
             list.add(column);
         }
         list = pruneRestrictions(list);
-        this.restrictedColumns =
-            list.toArray(
-                new RowsetDefinition.Column[list.size()]);
         boolean deep = false;
         for (Map.Entry<String, String> propertyEntry : properties.entrySet()) {
             String propertyName = propertyEntry.getKey();
@@ -261,6 +258,7 @@ abstract class Rowset implements XmlaConstants {
             : rowsetDefinition.columnDefinitions)
         {
             Object value = row.get(column.name);
+            Object[] attributes = row.getAttributes(column.name);
             if (value == null) {
                 if (!column.nullable) {
                     throw new XmlaException(
@@ -273,6 +271,14 @@ abstract class Rowset implements XmlaConstants {
                             + " of rowset "
                             + rowsetDefinition.name()));
                 }
+            } else if (value instanceof XmlElement) {
+                if (attributes == null) {
+                    writer.startElement(column.name);
+                } else {
+                    writer.startElement(column.name, attributes);
+                }
+                emitXmlElement(writer, (XmlElement) value);
+                writer.endElement();
             } else if (value instanceof XmlElement[]) {
                 XmlElement[] elements = (XmlElement[]) value;
                 for (XmlElement element : elements) {
@@ -281,7 +287,11 @@ abstract class Rowset implements XmlaConstants {
             } else if (value instanceof Object[]) {
                 Object[] values = (Object[]) value;
                 for (Object value1 : values) {
-                    writer.startElement(column.name);
+                    if (attributes == null) {
+                        writer.startElement(column.name);
+                    } else {
+                        writer.startElement(column.name, attributes);
+                    }
                     writer.characters(value1.toString());
                     writer.endElement();
                 }
@@ -292,7 +302,11 @@ abstract class Rowset implements XmlaConstants {
                         XmlElement xmlElement = (XmlElement) value1;
                         emitXmlElement(writer, xmlElement);
                     } else {
-                        writer.startElement(column.name);
+                        if (attributes == null) {
+                            writer.startElement(column.name);
+                        } else {
+                            writer.startElement(column.name, attributes);
+                        }
                         writer.characters(value1.toString());
                         writer.endElement();
                     }
@@ -320,12 +334,12 @@ abstract class Rowset implements XmlaConstants {
             writer.startElement(element.tag, element.attributes);
         }
 
-        if (element.text == null) {
+        if (element.text != null) {
+            writer.characters(element.text);
+        } else if(element.children != null) {
             for (XmlElement aChildren : element.children) {
                 emitXmlElement(writer, aChildren);
             }
-        } else {
-            writer.characters(element.text);
         }
 
         writer.endElement();
@@ -482,7 +496,7 @@ abstract class Rowset implements XmlaConstants {
         return (restrictions.get(column.name) != null);
     }
 
-    protected Util.Functor1<Boolean, Catalog> catNameCond() {
+    public Util.Functor1<Boolean, Catalog> catNameCond() {
         Map<String, String> properties = request.getProperties();
         final String catalogName =
             properties.get(PropertyDefinition.Catalog.name());
@@ -497,23 +511,49 @@ abstract class Rowset implements XmlaConstants {
         }
     }
 
+    public List<String> getRestriction(RowsetDefinition.Column column) {
+        final Object restriction = restrictions.get(column.name);
+        ArrayList<String> restrictionList;
+
+        if (restriction == null) {
+            return null;
+        } else if (restriction instanceof List) {
+            restrictionList = new ArrayList<String>();
+            for(Object o: (List)restriction) {
+                restrictionList.add(o.toString());
+            }
+        } else {
+            restrictionList = new ArrayList<String>();
+            restrictionList.add(restriction.toString());
+        }
+        return restrictionList;
+    }
+
     /**
      * A set of name/value pairs, which can be output using
      * {@link Rowset#addRow}. This uses less memory than simply
      * using a HashMap and for very big data sets memory is
      * a concern.
      */
-    protected static class Row {
+    public static class Row {
         private final ArrayList<String> names;
         private final ArrayList<Object> values;
+        private final HashMap<String, Object[]> attributesMap;
         Row() {
             this.names = new ArrayList<String>();
             this.values = new ArrayList<Object>();
+            this.attributesMap = new HashMap<String, Object[]>();
         }
 
         void set(String name, Object value) {
             this.names.add(name);
             this.values.add(value);
+        }
+
+        void set(String name, Object value, Object[] attributes) {
+            this.names.add(name);
+            this.values.add(value);
+            this.attributesMap.put(name,attributes);
         }
 
         /**
@@ -524,23 +564,28 @@ abstract class Rowset implements XmlaConstants {
             int i = this.names.indexOf(name);
             return (i < 0) ? null : this.values.get(i);
         }
+
+        public Object[] getAttributes(String name) {
+            return this.attributesMap.getOrDefault(name, null);
+        }
+
     }
 
     /**
      * Holder for non-scalar column values of a
      * {@link mondrian.xmla.Rowset.Row}.
      */
-    protected static class XmlElement {
+    public static class XmlElement {
         private final String tag;
         private final Object[] attributes;
         private final String text;
         private final XmlElement[] children;
 
-        XmlElement(String tag, Object[] attributes, String text) {
+        public XmlElement(String tag, Object[] attributes, String text) {
             this(tag, attributes, text, null);
         }
 
-        XmlElement(String tag, Object[] attributes, XmlElement[] children) {
+        public XmlElement(String tag, Object[] attributes, XmlElement[] children) {
             this(tag, attributes, null, children);
         }
 

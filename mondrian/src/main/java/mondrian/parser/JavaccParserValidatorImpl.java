@@ -11,6 +11,9 @@ package mondrian.parser;
 
 import mondrian.olap.*;
 import mondrian.server.Statement;
+import org.olap4j.OlapException;
+
+import mondrian.xmla.XmlaUtil;
 
 /**
  * Default implementation of {@link MdxParserValidator}, using the
@@ -20,6 +23,11 @@ import mondrian.server.Statement;
  */
 public class JavaccParserValidatorImpl implements MdxParserValidator {
     private final QueryPartFactory factory;
+
+    public enum QueryLanguage {
+        MDX,
+        DAX
+    }
 
     /**
      * Creates a JavaccParserValidatorImpl.
@@ -43,42 +51,57 @@ public class JavaccParserValidatorImpl implements MdxParserValidator {
         String queryString,
         boolean debug,
         FunTable funTable,
-        boolean strictValidation)
+        boolean strictValidation) throws OlapException
     {
-        final MdxParserImpl mdxParser =
-            new MdxParserImpl(
-                factory,
-                statement,
-                queryString,
-                debug,
-                funTable,
-                strictValidation);
+        QueryLanguage language = detectLanguage(queryString);
+
         try {
-            return mdxParser.statementEof();
+            switch (language) {
+                case DAX:
+                    return XmlaUtil.DaxParserImpl_parseQuery(factory, statement, queryString, debug, funTable);
+                case MDX:
+                default:
+                    final MdxParserImpl mdxParser = new MdxParserImpl(
+                            factory, statement, queryString, debug, funTable, strictValidation
+                    );
+                    return mdxParser.statementEof();
+            }
         } catch (ParseException e) {
             throw convertException(queryString, e);
         }
     }
 
     public Exp parseExpression(
-        Statement statement,
-        String queryString,
-        boolean debug,
-        FunTable funTable)
+            Statement statement,
+            String queryString,
+            boolean debug,
+            FunTable funTable) throws OlapException
     {
-        final MdxParserImpl mdxParser =
-            new MdxParserImpl(
-                factory,
-                statement,
-                queryString,
-                debug,
-                funTable,
-                false);
+        QueryLanguage language = detectLanguage(queryString);
+
         try {
-            return mdxParser.expressionEof();
+            switch (language) {
+                case DAX:
+                    return XmlaUtil.DaxParserImpl_parseExpression(factory, statement, queryString, debug, funTable);
+                case MDX:
+                default:
+                    final MdxParserImpl mdxParser = new MdxParserImpl(
+                            factory, statement, queryString, debug, funTable, false
+                    );
+                    return mdxParser.expressionEof();
+            }
         } catch (ParseException e) {
             throw convertException(queryString, e);
         }
+    }
+
+    private QueryLanguage detectLanguage(String queryString) throws OlapException {
+        if(XmlaUtil.isDaxQuery(queryString)) {
+            return QueryLanguage.DAX;
+        }
+
+        // Default to MDX
+        return QueryLanguage.MDX;
     }
 
     /**

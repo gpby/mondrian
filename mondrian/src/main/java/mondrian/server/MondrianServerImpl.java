@@ -5,10 +5,13 @@
 // You must accept the terms of that agreement to use this software.
 //
 // Copyright (C) 2006-2017 Hitachi Vantara
+// Copyright (C) 2019 Topsoft. All rights reserved.
+// Copyright (C) 2021-2025 Sergei Semenkov
 // All Rights Reserved.
 */
 package mondrian.server;
 
+//import mondrian.metrics.ConnectionMetrics;
 import mondrian.olap.MondrianException;
 import mondrian.olap.MondrianServer;
 import mondrian.olap4j.*;
@@ -23,7 +26,9 @@ import mondrian.util.LockBox;
 import mondrian.xmla.*;
 
 import org.apache.commons.collections.map.ReferenceMap;
-import org.apache.log4j.Logger;
+
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 import org.olap4j.OlapConnection;
 
@@ -31,6 +36,13 @@ import java.lang.management.ManagementFactory;
 import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
+
+import java.io.File;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.Enumeration;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 import javax.management.*;
 
@@ -40,10 +52,12 @@ import javax.management.*;
  * @author jhyde
  * @since Jun 25, 2006
  */
-class MondrianServerImpl
+public class MondrianServerImpl
     extends MondrianServer
     implements CatalogFinder, XmlaHandler.ConnectionFactory
 {
+    public static String modulesPath = null;
+    public static URLClassLoader ModulesLoader = null;
     /**
      * Id of server. Unique within JVM's lifetime. Not the same as the ID of
      * the server within a lockbox.
@@ -57,6 +71,12 @@ class MondrianServerImpl
     private final LockBox lockBox;
 
     private final Repository repository;
+
+    private static ArrayList<MondrianServerImpl> servers = new ArrayList<>();
+
+    public static List<MondrianServerImpl> getServers() {
+        return servers;
+    }
 
     private final CatalogLocator catalogLocator;
 
@@ -79,14 +99,17 @@ class MondrianServerImpl
      * Map of open statements, by id. Statements are added just after
      * construction, and are removed when they call close. Garbage collection
      * may cause a connection to be removed earlier.
+     *
+     * !!! Gardage collection removes items even if they are executing.
+     * Was changed from reference to HashMap.
      */
     @SuppressWarnings("unchecked")
-    private final Map<Long, Statement> statementMap =
+    private final Map<Long, Statement> statementMap = new HashMap<Long, Statement>();
          // We use a reference map here because the value
          // is what needs to be week, not the key, as it
          // would be the case with a WeakHashMap.
-        Collections.synchronizedMap(
-            new ReferenceMap(ReferenceMap.WEAK, ReferenceMap.WEAK));
+//        Collections.synchronizedMap(
+//            new ReferenceMap(ReferenceMap.WEAK, ReferenceMap.WEAK));
 
     private final MonitorImpl monitor = new MonitorImpl();
 
@@ -95,7 +118,7 @@ class MondrianServerImpl
     private boolean shutdown = false;
 
     private static final Logger LOGGER =
-        Logger.getLogger(MondrianServerImpl.class);
+        LogManager.getLogger(MondrianServerImpl.class);
 
     private static final AtomicInteger ID_GENERATOR = new AtomicInteger();
 
@@ -131,16 +154,16 @@ class MondrianServerImpl
             "Hierarchy", "Hierary_Unique_name", "IIF", "IsEmpty",
             "Include_Null", "Include_Statistics", "Inclusive", "Input_Only",
             "IsDescendant", "Item", "Lag", "LastChild", "LastPeriods",
-            "LastSibling", "Lead", "Level", "Level_Unique_Name", "Levels",
+            "LastSibling", "Lead", "Level", "Level_Number", "Level_Unique_Name", "Levels",
             "LinRegIntercept", "LinRegR2", "LinRegPoint", "LinRegSlope",
             "LinRegVariance", "Long", "MaxRows", "Median", "Member",
             "Member_Caption", "Member_Guid", "Member_Name", "Member_Ordinal",
             "Member_Type", "Member_Unique_Name", "Members",
             "Microsoft_Clustering", "Microsoft_Decision_Trees", "Mining",
             "Model", "Model_Existence_Only", "Models", "Move", "MTD", "Name",
-            "Nest", "NextMember", "Non", "Normal", "Not", "Ntext", "Nvarchar",
+            "Nest", "NextMember", "Non", "NonEmpty", "Normal", "Not", "Ntext", "Nvarchar",
             "OLAP", "On", "OpeningPeriod", "OpenQuery", "Or", "Ordered",
-            "Ordinal", "Pages", "Pages", "ParallelPeriod", "Parent",
+            "Ordinal", "Pages", "ParallelPeriod", "Parent",
             "Parent_Level", "Parent_Unique_Name", "PeriodsToDate", "PMML",
             "Predict", "Predict_Only", "PredictAdjustedProbability",
             "PredictHistogram", "Prediction", "PredictionScore",
@@ -156,7 +179,7 @@ class MondrianServerImpl
             "StdDev", "Stdev", "StripCalculatedMembers", "StrToSet",
             "StrToTuple", "SubSet", "Support", "Tail", "Text", "Thresholds",
             "ToggleDrillState", "TopCount", "TopPercent", "TopSum",
-            "TupleToStr", "Under", "Uniform", "UniqueName", "Use", "Value",
+            "TupleToStr", "Under", "Uniform", "UniqueName", "Use",
             "Value", "Var", "Variance", "VarP", "VarianceP", "VisualTotals",
             "When", "Where", "With", "WTD", "Xor"));
 
@@ -172,6 +195,8 @@ class MondrianServerImpl
         Repository repository,
         CatalogLocator catalogLocator)
     {
+        this.servers.add(this);
+
         assert repository != null;
         assert catalogLocator != null;
         this.repository = repository;
@@ -190,6 +215,26 @@ class MondrianServerImpl
         if (LOGGER.isDebugEnabled()) {
             LOGGER.debug("new MondrianServer: id=" + id);
         }
+        LOGGER.info("New MondrianServer is created. id=" + id);
+
+        File modulesDir = new File(modulesPath);
+
+        if (modulesDir.exists() && modulesDir.isDirectory()) {
+            File[] jarFiles = modulesDir.listFiles((dir, name) -> name.endsWith(".jar"));
+            if (jarFiles == null) return;
+
+            try {
+                URL[] urls = new URL[jarFiles.length];
+                for (int i = 0; i < jarFiles.length; i++) {
+                    urls[i] = jarFiles[i].toURI().toURL();
+                }
+                ModulesLoader = new URLClassLoader(urls, Thread.currentThread().getContextClassLoader());
+            } catch (Exception e) {
+                LOGGER.info("Failed to load modules: " + e.getMessage());
+            }
+
+        }
+
         registerMBean();
     }
 
@@ -312,6 +357,7 @@ class MondrianServerImpl
         }
         this.shutdown  = true;
         aggMgr.shutdown();
+        Session.shutdown();
         monitor.shutdown();
         repository.shutdown();
         shepherd.shutdown();
@@ -332,6 +378,9 @@ class MondrianServerImpl
         connectionMap.put(
             connection.getId(),
             connection);
+
+//        ConnectionMetrics.incConnection(connection.getUserId(), connection.getCatalogName());
+
         monitor.sendEvent(
             new ConnectionStartEvent(
                 System.currentTimeMillis(),
@@ -352,6 +401,9 @@ class MondrianServerImpl
             throw new MondrianException("Server already shutdown.");
         }
         connectionMap.remove(connection.getId());
+
+//        ConnectionMetrics.decConnection(connection.getUserId(), connection.getCatalogName());
+
         monitor.sendEvent(
             new ConnectionEndEvent(
                 System.currentTimeMillis(),
@@ -464,6 +516,20 @@ class MondrianServerImpl
         } catch (MBeanRegistrationException e) {
             LOGGER.warn("Failed to register JMX MBean", e);
         }
+    }
+
+    public List<Statement> getStatements(String sessionId) {
+        List<Statement> result = new ArrayList<Statement>();
+        for(Statement statement: statementMap.values()) {
+            if(sessionId == null || statement.getMondrianConnection().getConnectInfo().get("sessionId").equals(sessionId)) {
+                result.add(statement);
+            }
+        }
+        return result;
+    }
+
+    public Repository getRepository() {
+        return repository;
     }
 }
 

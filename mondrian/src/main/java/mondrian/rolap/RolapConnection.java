@@ -6,12 +6,14 @@
 //
 // Copyright (C) 2001-2005 Julian Hyde
 // Copyright (C) 2005-2020 Hitachi Vantara and others
+// Copyright (C) 2025 Sergei Semenkov
 // All Rights Reserved.
 */
 package mondrian.rolap;
 
 import mondrian.calc.*;
 import mondrian.calc.impl.DelegatingTupleList;
+import mondrian.metrics.MdxMetrics;
 import mondrian.olap.*;
 import mondrian.parser.MdxParserValidator;
 import mondrian.resource.MondrianResource;
@@ -20,8 +22,11 @@ import mondrian.spi.*;
 import mondrian.spi.impl.JndiDataSourceResolver;
 import mondrian.util.*;
 
+import mondrian.xmla.XmlaHandler;
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 import org.eigenbase.util.property.StringProperty;
 
@@ -52,7 +57,7 @@ import javax.sql.DataSource;
  */
 public class RolapConnection extends ConnectionBase {
   private static final Logger LOGGER =
-    Logger.getLogger( RolapConnection.class );
+    LogManager.getLogger( RolapConnection.class );
   private static final AtomicInteger ID_GENERATOR = new AtomicInteger();
 
   private final MondrianServer server;
@@ -297,6 +302,14 @@ public class RolapConnection extends ConnectionBase {
     return id;
   }
 
+  public String getUserId() {
+    return this.connectInfo.get(XmlaHandler.USER_ID);
+  }
+
+  public String getCatalogName() {
+    return this.connectInfo.get(org.olap4j.metadata.Property.StandardMemberProperty.CATALOG_NAME.name());
+  }
+
   protected Logger getLogger() {
     return LOGGER;
   }
@@ -530,7 +543,7 @@ public class RolapConnection extends ConnectionBase {
     return connectInfoClone.toString();
   }
 
-  public String getCatalogName() {
+  public String getCatalogUrl() {
     return catalogUrl;
   }
 
@@ -622,12 +635,32 @@ public class RolapConnection extends ConnectionBase {
             + used
             + ", max="
             + max
-            + " for connection: "
-            + getConnectString() );
+            + " for query: "
+            + query.toString()
+            // connection string can contain user name and password
+            //+ " for connection: "
+            //+ getConnectString()
+        );
       }
     };
     MemoryMonitor mm = MemoryMonitorFactory.getMemoryMonitor();
     final long currId = execution.getId();
+
+    String catalogName = this.getCatalogName();
+    if(catalogName==null){
+      catalogName = "null";
+    }
+
+    String userId = this.getUserId();
+    if(userId==null) {
+      userId = "null";
+    }
+
+    String cubeName = query.getCube().getName();
+    if(cubeName==null) {
+      cubeName = "null";
+    }
+
     try {
       mm.addListener( listener );
       // Check to see if we must punt
@@ -636,10 +669,16 @@ public class RolapConnection extends ConnectionBase {
       if ( LOGGER.isDebugEnabled() ) {
         LOGGER.debug( Util.unparse( query ) );
       }
-
       if ( RolapUtil.MDX_LOGGER.isDebugEnabled() ) {
-        RolapUtil.MDX_LOGGER.debug( currId + ": " + Util.unparse( query ) );
+        RolapUtil.MDX_LOGGER.debug( currId + ": "
+                + "USER_ID=\"" + userId + "\" "
+                + "CUBE=\"" + cubeName + "\" "
+                + "SESSION_ID=\"" + this.connectInfo.get("sessionId") + "\""
+                +" query: " + Util.unparse( query ) )
+        ;
       }
+
+      MdxMetrics.mdxRequests.labels(catalogName, cubeName, userId).inc();
 
       final Locus locus = new Locus( execution, null, "Loading cells" );
       Locus.push( locus );
@@ -660,9 +699,20 @@ public class RolapConnection extends ConnectionBase {
         ( (RolapCube) query.getCube() ).clearCachedAggregations( true );
       }
       statement.end( execution );
+      MdxMetrics.resultCellsCount.labels(catalogName, cubeName, userId).inc(result.getCellsCount());
       return result;
     } catch ( ResultLimitExceededException e ) {
       // query has been punted
+
+      if(e instanceof MemoryLimitExceededException) {
+        if(MondrianProperties.instance().ClearCachesOnOutOfMemory.get()) {
+          //server.getAggregationManager().ResetCacheManager();
+          CacheControl cacheControl = this.getCacheControl(null);
+          cacheControl.flushSchema(this.getSchema());
+          System.gc();
+        }
+      }
+
       throw e;
     } catch ( Exception e ) {
       try {
@@ -687,8 +737,10 @@ public class RolapConnection extends ConnectionBase {
         "Error while executing query [" + queryString + "]" );
     } finally {
       mm.removeListener( listener );
+      final long elapsed = execution.getElapsedMillis();
+      MdxMetrics.mdxCompleted.labels(catalogName, cubeName, userId).inc();
+      MdxMetrics.mdxExecutionTimeSum.labels(catalogName, cubeName, userId).inc(elapsed / 1000);
       if ( RolapUtil.MDX_LOGGER.isDebugEnabled() ) {
-        final long elapsed = execution.getElapsedMillis();
         RolapUtil.MDX_LOGGER.debug(
           currId + ": exec: " + elapsed + " ms" );
       }

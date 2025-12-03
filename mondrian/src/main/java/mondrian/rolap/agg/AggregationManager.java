@@ -6,6 +6,7 @@
 //
 // Copyright (C) 2001-2005 Julian Hyde
 // Copyright (C) 2005-2017 Hitachi Vantara and others
+// Copyright (C) 2025 Sergei Semenkov
 // All Rights Reserved.
 //
 // jhyde, 30 August, 2001
@@ -17,9 +18,11 @@ import mondrian.rolap.*;
 import mondrian.rolap.SqlStatement.Type;
 import mondrian.rolap.aggmatcher.AggStar;
 import mondrian.server.Locus;
+import mondrian.server.Session;
 import mondrian.util.Pair;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 import java.io.PrintWriter;
 import java.util.*;
@@ -38,14 +41,17 @@ public class AggregationManager extends RolapAggregationManager {
         MondrianProperties.instance();
 
     private static final Logger LOGGER =
-        Logger.getLogger(AggregationManager.class);
+        LogManager.getLogger(AggregationManager.class);
 
-    public final SegmentCacheManager cacheMgr;
+    public SegmentCacheManager cacheMgr;
+
+    private MondrianServer server;
 
     /**
      * Creates the AggregationManager.
      */
     public AggregationManager(MondrianServer server) {
+        this.server = server;
         if (properties.EnableCacheHitCounters.get()) {
             LOGGER.error(
                 "Property " + properties.EnableCacheHitCounters.getPath()
@@ -99,7 +105,8 @@ public class AggregationManager extends RolapAggregationManager {
         AggregationKey aggregationKey,
         StarColumnPredicate[] predicates,
         GroupingSetsCollector groupingSetsCollector,
-        List<Future<Map<Segment, SegmentWithData>>> segmentFutures)
+        List<Future<Map<Segment, SegmentWithData>>> segmentFutures,
+        StarPredicate subcubePredicate)
     {
         RolapStar star = measures.get(0).getStar();
         Aggregation aggregation =
@@ -110,7 +117,7 @@ public class AggregationManager extends RolapAggregationManager {
         predicates = aggregation.optimizePredicates(columns, predicates);
         aggregation.load(
             cacheMgr, cellRequestCount, columns, measures, predicates,
-            groupingSetsCollector, segmentFutures);
+            groupingSetsCollector, segmentFutures, subcubePredicate);
     }
 
     /**
@@ -126,17 +133,18 @@ public class AggregationManager extends RolapAggregationManager {
     {
         return new CacheControlImpl(connection) {
             protected void flushNonUnion(final CellRegion region) {
+                SegmentCacheManager segmentCacheManager = getCacheMgr(connection);
                 final SegmentCacheManager.FlushResult result =
-                    cacheMgr.execute(
+                    segmentCacheManager.execute(
                         new SegmentCacheManager.FlushCommand(
                             Locus.peek(),
-                            cacheMgr,
+                            segmentCacheManager,
                             region,
                             this));
                 final List<Future<Boolean>> futures =
                     new ArrayList<Future<Boolean>>();
                 for (Callable<Boolean> task : result.tasks) {
-                    futures.add(cacheMgr.cacheExecutor.submit(task));
+                    futures.add(segmentCacheManager.cacheExecutor.submit(task));
                 }
                 for (Future<Boolean> future : futures) {
                     Util.discard(Util.safeGet(future, "Flush cache"));
@@ -184,9 +192,9 @@ public class AggregationManager extends RolapAggregationManager {
         return measure.getStar().getCellFromCache(request, pinSet);
     }
 
-    public Object getCellFromAllCaches(CellRequest request) {
+    public Object getCellFromAllCaches(CellRequest request, RolapConnection rolapConnection) {
         final RolapStar.Measure measure = request.getMeasure();
-        return measure.getStar().getCellFromAllCaches(request);
+        return measure.getStar().getCellFromAllCaches(request, rolapConnection);
     }
 
     public String getDrillThroughSql(
@@ -554,10 +562,32 @@ System.out.println(buf.toString());
     {
     }
 
-    public SegmentCacheManager getCacheMgr() {
-      return cacheMgr;
+
+    public SegmentCacheManager getCacheMgr(RolapConnection connection)  {
+        if(connection == null || !MondrianProperties.instance().EnableSessionCaching.get()) {
+            return cacheMgr;
+        }
+        else {
+            final String sessionId = connection.getConnectInfo().get("sessionId");
+            mondrian.server.Session session = mondrian.server.Session.getWithoutCheck(sessionId);
+
+            if(session == null) {
+                return cacheMgr;
+            }
+
+            return session.getOrCreateSegmentCacheManager(this.server);
+        }
     }
 
+    public void ResetCacheManager() {
+        cacheMgr.shutdown();
+        // Now we can cleanup.
+        for (SegmentCacheWorker worker : cacheMgr.segmentCacheWorkers) {
+            worker.shutdown();
+        }
+        this.cacheMgr = new SegmentCacheManager(server);
+        Session.ResetAllCaches();
+    }
 }
 
 // End AggregationManager.java

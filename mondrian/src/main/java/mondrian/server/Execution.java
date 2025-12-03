@@ -5,7 +5,8 @@
 // You must accept the terms of that agreement to use this software.
 //
 // Copyright (C) 2002-2005 Julian Hyde
-// Copyright (C) 2005-2020 Hitachi Vantara and others
+// Copyright (C) 2005-2021 Hitachi Vantara and others
+// Copyright (C) 2025 Sergei Semenkov
 // All Rights Reserved.
 */
 package mondrian.server;
@@ -16,7 +17,10 @@ import mondrian.rolap.RolapConnection;
 import mondrian.rolap.agg.SegmentCacheManager;
 import mondrian.server.monitor.*;
 import mondrian.util.MDCUtil;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
+import java.lang.management.*;
 import java.util.*;
 import java.util.Map.Entry;
 
@@ -39,6 +43,8 @@ public class Execution {
   private static AtomicLong SEQ = new AtomicLong();
 
   final StatementImpl statement;
+
+  private static final Logger LOGGER = LogManager.getLogger( Execution.class );
 
   /**
    * Holds a collection of the SqlStatements which were used by this execution instance. All operations on the map must
@@ -71,6 +77,8 @@ public class Execution {
   private int cellCacheHitCount;
   private int cellCacheMissCount;
   private int cellCachePendingCount;
+  private int expCacheHitCount;
+  private int expCacheMissCount;
 
   /**
    * Execution id, global within this JVM instance.
@@ -111,7 +119,7 @@ public class Execution {
     this.startTimeMillis = System.currentTimeMillis();
     this.timeoutTimeMillis = timeoutIntervalMillis > 0 ? this.startTimeMillis + timeoutIntervalMillis : 0L;
     this.state = State.RUNNING;
-    this.queryTiming.init( true );
+    this.queryTiming.init( this.statement.getProfileHandler() != null );
     fireExecutionStartEvent();
   }
 
@@ -173,6 +181,41 @@ public class Execution {
    *           The exception encountered.
    */
   public synchronized void checkCancelOrTimeout() throws MondrianException {
+
+//    LOGGER.info(
+//            "this.cellCacheHitCount = " + Integer.toString(this.cellCacheHitCount)
+//                    + " this.cellCacheMissCount = " + Integer.toString(this.cellCacheMissCount)
+//                    + " this.cellCachePendingCount = " + Integer.toString(this.cellCachePendingCount)
+//    );
+
+//    if(this.cellCacheHitCount > 1000000) {
+//      this.setOutOfMemory(
+//              "OutOfMemory. this.cellCacheHitCount reached. 1000000");
+//    }
+    mondrian.metrics.MemoryMetrics.updateThresholdMemoryMetrics();
+
+    final MemoryMXBean memoryMXBean = ManagementFactory.getMemoryMXBean();
+    final long usedMemory = Util.getUsedMemoryForThreshold();
+    final long memoryThreshold = Util.getMemoryThreshold();
+    if(memoryThreshold > 0 && usedMemory > memoryThreshold) {
+      this.setOutOfMemory(
+              "OutOfMemory. MemoryThreshold is reached. "
+              + "MemoryThreshold = " + Long.toString(memoryThreshold) + " "
+              + " usedMemory=" + Long.toString(usedMemory)
+              + " HeapMemory: " + memoryMXBean.getHeapMemoryUsage().toString()
+              + " NonHeapMemory: " + memoryMXBean.getNonHeapMemoryUsage().toString()
+              + " Query: " + this.getMdx()
+      );
+    }
+
+//    LOGGER.info(
+//                    "MemoryThreshold = " + Long.toString(heapMemoryThreshold) + " "
+//                    + " usedMemory=" + Long.toString(usedMemory)
+//                    + " HeapMemory: " + memoryMXBean.getHeapMemoryUsage().toString()
+//                    + " NonHeapMemory: " + memoryMXBean.getNonHeapMemoryUsage().toString()
+//    );
+
+
     if ( parent != null ) {
       parent.checkCancelOrTimeout();
     }
@@ -328,7 +371,7 @@ public class Execution {
   public void unregisterSegmentRequests() {
     // We also have to cancel all requests for the current segments.
     final Locus locus = new Locus( this, "Execution.unregisterSegmentRequests", "cleaning up segment registrations" );
-    final SegmentCacheManager mgr = locus.getServer().getAggregationManager().cacheMgr;
+    final SegmentCacheManager mgr = locus.getServer().getAggregationManager().getCacheMgr(null);
     mgr.execute( new SegmentCacheManager.Command<Void>() {
       public Void call() throws Exception {
         mgr.getIndexRegistry().cancelExecutionSegments( Execution.this );
@@ -386,7 +429,7 @@ public class Execution {
     final MondrianServer server = connection.getServer();
     server.getMonitor().sendEvent( new ExecutionEndEvent( this.startTimeMillis, server.getId(), connection.getId(),
         this.statement.getId(), this.id, this.phase, this.state, this.cellCacheHitCount, this.cellCacheMissCount,
-        this.cellCachePendingCount ) );
+        this.cellCachePendingCount, expCacheHitCount, expCacheMissCount ) );
   }
 
   private void fireExecutionStartEvent() {
@@ -408,6 +451,11 @@ public class Execution {
     this.cellCachePendingCount = cellCachePendingCount;
   }
 
+  public void setExpCacheCounts( int hitCount, int missCount ) {
+    this.expCacheHitCount = hitCount;
+    this.expCacheMissCount = missCount;
+  }
+
   /**
    * Enumeration of the states of an Execution instance.
    */
@@ -417,6 +465,14 @@ public class Execution {
      * there are no current SQL statements already beeing executed.
      */
     FRESH, RUNNING, ERROR, CANCELED, TIMEOUT, DONE,
+  }
+
+  public int getExpCacheHitCount() {
+    return expCacheHitCount;
+  }
+
+  public int getExpCacheMissCount() {
+    return expCacheMissCount;
   }
 }
 

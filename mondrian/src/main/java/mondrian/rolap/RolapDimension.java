@@ -15,10 +15,13 @@ package mondrian.rolap;
 import mondrian.olap.*;
 import mondrian.resource.MondrianResource;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
 
 import java.util.Collections;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * <code>RolapDimension</code> implements {@link Dimension}for a ROLAP
@@ -54,10 +57,11 @@ import java.util.Map;
  */
 class RolapDimension extends DimensionBase {
 
-    private static final Logger LOGGER = Logger.getLogger(RolapDimension.class);
+    private static final Logger LOGGER = LogManager.getLogger(RolapDimension.class);
 
     private final Schema schema;
     private final Map<String, Annotation> annotationMap;
+    private MondrianDef.DimensionAttribute[] xmlAttributes; // Add this field
 
     RolapDimension(
         Schema schema,
@@ -114,12 +118,29 @@ class RolapDimension extends DimensionBase {
         if (!Util.isEmpty(xmlDimension.caption)) {
             setCaption(xmlDimension.caption);
         }
-        this.hierarchies = new RolapHierarchy[xmlDimension.hierarchies.length];
-        for (int i = 0; i < xmlDimension.hierarchies.length; i++) {
+
+        // Store the XML attributes
+        this.xmlAttributes = xmlDimension.Attributes;
+
+        // Create hierarchies from XML hierarchy definitions
+        List<RolapHierarchy> hierarchyList = new ArrayList<>();
+        for (MondrianDef.Hierarchy xmlHierarchy : xmlDimension.hierarchies) {
             RolapHierarchy hierarchy = new RolapHierarchy(
-                cube, this, xmlDimension.hierarchies[i], xmlCubeDimension);
-            hierarchies[i] = hierarchy;
+                cube, this, xmlHierarchy, xmlCubeDimension);
+            hierarchyList.add(hierarchy);
         }
+
+        // Create additional hierarchies from attributes
+        if (xmlDimension.Attributes != null) {
+            for (MondrianDef.DimensionAttribute xmlDimensionAttribute : xmlDimension.Attributes) {
+                if (xmlDimensionAttribute.attributeHierarchyEnabled == null || xmlDimensionAttribute.attributeHierarchyEnabled) {
+                    RolapHierarchy hierarchy = createHierarchyFromAttribute(cube, xmlCubeDimension, xmlDimensionAttribute);
+                    hierarchyList.add(hierarchy);
+                }
+            }
+        }
+
+        this.hierarchies = hierarchyList.toArray(new RolapHierarchy[0]);
 
         // if there was no dimension type assigned, determine now.
         if (dimensionType == null) {
@@ -195,7 +216,7 @@ class RolapDimension extends DimensionBase {
         RolapHierarchy hierarchy =
             new RolapHierarchy(
                 this, subName,
-                caption, visible, description, hasAll, closureFor,
+                caption, visible, description, null, hasAll, closureFor,
                 Collections.<String, Annotation>emptyMap());
         this.hierarchies = Util.append(this.hierarchies, hierarchy);
         return hierarchy;
@@ -244,6 +265,63 @@ class RolapDimension extends DimensionBase {
 
     private boolean isMeasuresDimension() {
       return this.getDimensionType() == DimensionType.MeasuresDimension;
+    }
+
+    /**
+     * Creates a hierarchy from a dimension attribute.
+     */
+    private RolapHierarchy createHierarchyFromAttribute(
+            RolapCube cube,
+            MondrianDef.CubeDimension xmlCubeDimension,
+            MondrianDef.DimensionAttribute xmlDimensionAttribute
+    ) {
+        // Create hierarchy definition
+        MondrianDef.Hierarchy xmlHierarchy = new MondrianDef.Hierarchy();
+        xmlHierarchy.name = xmlDimensionAttribute.name;
+        xmlHierarchy.hasAll = true;
+        xmlHierarchy.visible = xmlDimensionAttribute.attributeHierarchyVisible != null ?
+                xmlDimensionAttribute.attributeHierarchyVisible : true;
+        xmlHierarchy.primaryKey = xmlDimensionAttribute.primaryKey;
+        //xmlHierarchy.primaryKeyTable = xmlDimensionAttribute.keyColumns[0].source.tableID;
+        xmlHierarchy.description = xmlDimensionAttribute.description;
+
+        MondrianDef.Table table =  new MondrianDef.Table();
+        table.name = xmlDimensionAttribute.keyColumns[0].source.tableID;
+        xmlHierarchy.relation = table;
+
+        // Create single level for the attribute
+        MondrianDef.Level levelDef = new MondrianDef.Level();
+        levelDef.name = xmlDimensionAttribute.name;
+        levelDef.column = xmlDimensionAttribute.keyColumns[0].source.columnID;
+        levelDef.visible = true;
+        levelDef.uniqueMembers = true;
+        levelDef.type = xmlDimensionAttribute.keyColumns[0].dataType;
+        levelDef.hideMemberIf = "Never";
+        levelDef.properties = new MondrianDef.Property[0];
+        levelDef.description = xmlDimensionAttribute.description;
+        levelDef.levelType = "Regular";
+        //levelDef.table = xmlDimensionAttribute.keyColumns[0].source.tableID;
+        if (xmlDimensionAttribute.nameColumn != null) {
+            levelDef.nameColumn = xmlDimensionAttribute.nameColumn.source.columnID;
+        }
+        xmlHierarchy.levels = new MondrianDef.Level[] { levelDef };
+
+        return new RolapHierarchy(
+                cube, this, xmlHierarchy, xmlCubeDimension);
+    }
+
+    /**
+     * Finds the source dimension attribute with the given name in the dimension.
+     */
+    public MondrianDef.DimensionAttribute findSourceAttribute(String attributeName) {
+        if (this.xmlAttributes != null) {
+            for (MondrianDef.DimensionAttribute attr : xmlAttributes) {
+                if (attr.name.equals(attributeName)) {
+                    return attr;
+                }
+            }
+        }
+        return null;
     }
 
 }

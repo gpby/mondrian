@@ -6,12 +6,15 @@
 //
 // Copyright (C) 2003-2005 Julian Hyde
 // Copyright (C) 2005-2017 Hitachi Vantara
+// Copyright (C) 2022 Sergei Semenkov
 // All Rights Reserved.
 */
 package mondrian.xmla;
 
-import mondrian.olap.MondrianException;
-import mondrian.olap.Util;
+import mondrian.olap.*;
+import mondrian.parser.MdxParserValidator;
+import mondrian.server.MondrianServerImpl;
+import mondrian.server.Statement;
 import mondrian.util.XmlParserFactoryProducer;
 import mondrian.xmla.impl.DefaultXmlaResponse;
 
@@ -28,6 +31,7 @@ import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.transform.Transformer;
@@ -61,20 +65,17 @@ public class XmlaUtil implements XmlaConstants {
      * Nmtokens ::= Nmtoken (#x20 Nmtoken)*
      *
      */
-    private static final String[] CHAR_TABLE = new String[256];
     private static final Pattern LOWERCASE_PATTERN =
         Pattern.compile(".*[a-z].*");
 
-    static {
-        initCharTable(" \t\r\n(){}[]+/*%!,?");
-    }
-
-    private static void initCharTable(String charStr) {
-        char[] chars = charStr.toCharArray();
-        for (char c : chars) {
-            CHAR_TABLE[c] = encodeChar(c);
-        }
-    }
+    private static final String validCharactersExp = "^[:A-Z_a-z\u00C0\u00D6\u00D8-\u00F6\u00F8-\u02ff\u0370-\u037d"
+            + "\u037f-\u1fff\u200c\u200d\u2070-\u218f\u2c00-\u2fef\u3001-\ud7ff"
+            + "\uf900-\ufdcf\ufdf0-\ufffd]"
+            + "[:A-Z_a-z\u00C0\u00D6\u00D8-\u00F6"
+            + "\u00F8-\u02ff\u0370-\u037d\u037f-\u1fff\u200c\u200d\u2070-\u218f"
+            + "\u2c00-\u2fef\u3001-\udfff\uf900-\ufdcf\ufdf0-\ufffd\\-\\.0-9"
+            + "\u00b7\u0300-\u036f\u203f-\u2040]*\\Z";
+    private static Pattern validCharactersPatern = Pattern.compile(validCharactersExp);
 
     private static String encodeChar(char c) {
         StringBuilder buf = new StringBuilder();
@@ -115,12 +116,11 @@ public class XmlaUtil implements XmlaConstants {
         StringBuilder buf = new StringBuilder();
         char[] nameChars = name.toCharArray();
         for (char ch : nameChars) {
-            String encodedStr =
-                (ch >= CHAR_TABLE.length ? null : CHAR_TABLE[ch]);
-            if (encodedStr == null) {
+            boolean b = validCharactersPatern.matcher("" + ch).matches();
+            if(b) {
                 buf.append(ch);
             } else {
-                buf.append(encodedStr);
+                buf.append(encodeChar(ch));
             }
         }
         return buf.toString();
@@ -372,6 +372,14 @@ way too noisy
             public String getSessionId() {
                 return null;
             }
+
+            public String getAuthenticatedUser() {
+                return null;
+            }
+
+            public String[] getAuthenticatedUserGroups() {
+                return null;
+            }
         };
         final Rowset rowset =
             rowsetDefinition.getRowset(
@@ -533,6 +541,8 @@ way too noisy
                 } catch (RuntimeException re) {
                     // probably a bad locale string; fall through
                 }
+            } catch (RuntimeException re) {
+                // probably a bad locale string; fall through
             }
         }
         return null;
@@ -553,6 +563,122 @@ way too noisy
             return encoded;
         }
     }
+
+    public static Rowset.XmlElement CsdlSchemaGenerator_getCsdlXmlElement(
+            RowsetDefinition.DiscoverCsdlMetadataRowset rowsetDefinition,
+            OlapConnection connection) throws OlapException {
+        String className = "emondrian.dax.CsdlSchemaGenerator";
+
+        Rowset.XmlElement schemaElement;
+
+        mondrian.rolap.RolapConnection rolapConnection =
+                ((mondrian.olap4j.MondrianOlap4jConnection) connection)
+                        .getMondrianConnection();
+
+        MondrianServerImpl mondrianServerImpl = (MondrianServerImpl) MondrianServer.forConnection(rolapConnection);
+
+        try {
+            Class<?> clazz = Class.forName(className,true, MondrianServerImpl.ModulesLoader);
+
+            java.lang.reflect.Method method = clazz.getMethod(
+                    "getCsdlXmlElement",
+                    RowsetDefinition.DiscoverCsdlMetadataRowset.class,
+                    OlapConnection.class);
+
+            // Call method with argument (null for static)
+            Object result = method.invoke(null, rowsetDefinition, connection);
+
+            schemaElement = (Rowset.XmlElement)result;
+
+            return schemaElement;
+        } catch (ClassNotFoundException e) {
+            throw new OlapException("The emondrian DAX module was not found.");
+        } catch (NoSuchMethodException e) {
+            throw new OlapException("The emondrian DAX CsdlSchemaGenerator.getCsdlXmlElement method was not found.");
+        } catch (Exception e) {
+            throw new OlapException("The emondrian DAX module was not found.");
+        }
+    }
+
+    public static QueryPart DaxParserImpl_parseQuery(
+            MdxParserValidator.QueryPartFactory factory,
+            Statement statement,
+            String queryString,
+            boolean debug,
+            FunTable funTable) throws OlapException {
+        try {
+            String className = "emondrian.dax.DaxParserImpl";
+
+            Class<?> clazz = Class.forName(className,true, mondrian.server.MondrianServerImpl.ModulesLoader);
+
+            java.lang.reflect.Method method = clazz.getMethod(
+                    "parseQuery",
+                    MdxParserValidator.QueryPartFactory.class,
+                    Statement.class,
+                    String.class,
+                    boolean.class,
+                    FunTable.class);
+
+            // Call method with argument (null for static)
+            Object result = method.invoke(null, factory, statement, queryString, debug, funTable);
+
+            QueryPart queryPart =  (QueryPart )result;
+            return queryPart;
+        } catch (ClassNotFoundException e) {
+            throw new OlapException("The emondrian DAX module was not found.");
+        } catch (NoSuchMethodException e) {
+            throw new OlapException("The emondrian DAX DaxParser.parseQuery method was not found.");
+        } catch (Exception e) {
+            throw new OlapException("The emondrian DAX module was not found.", e);
+        }
+    }
+
+    public static Exp DaxParserImpl_parseExpression(
+            MdxParserValidator.QueryPartFactory factory,
+            Statement statement,
+            String queryString,
+            boolean debug,
+            FunTable funTable) throws OlapException {
+        try {
+            String className = "emondrian.dax.DaxParserImpl";
+
+            Class<?> clazz = Class.forName(className,true, mondrian.server.MondrianServerImpl.ModulesLoader);
+
+            java.lang.reflect.Method method = clazz.getMethod(
+                    "parseExpression",
+                    MdxParserValidator.QueryPartFactory.class,
+                    Statement.class,
+                    String.class,
+                    boolean.class,
+                    FunTable.class);
+
+            // Call method with argument (null for static)
+            Object result = method.invoke(null, factory, statement, queryString, debug, funTable);
+
+            Exp exp =  (Exp)result;
+            return exp;
+        } catch (ClassNotFoundException e) {
+            throw new OlapException("The emondrian DAX module was not found.");
+        } catch (NoSuchMethodException e) {
+            throw new OlapException("The emondrian DAX DaxParser.parseExpression method was not found.");
+        } catch (Exception e) {
+            throw new OlapException("The emondrian DAX module was not found.");
+        }
+    }
+
+    public static boolean isDaxQuery(String queryString) throws OlapException
+    {
+        if(queryString == null) {
+            return false;
+        }
+
+        String trimmed = queryString.trim().toUpperCase(java.util.Locale.ROOT);
+
+        return trimmed.startsWith("EVALUATE") ||
+                trimmed.startsWith("DEFINE");
+    }
+
+
 }
 
 // End XmlaUtil.java

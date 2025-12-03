@@ -270,18 +270,20 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Measures].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Measures].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -290,7 +292,7 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
@@ -299,7 +301,7 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="SlicerAxis">
-                                <HierarchyInfo name="Store">
+                                <HierarchyInfo name="[Store]">
                                     <UName name="[Store].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store].[MEMBER_CAPTION]"/>
                                     <LName name="[Store].[LEVEL_UNIQUE_NAME]"/>
@@ -313,56 +315,56 @@
                                     <LNum name="[Store Size in SQFT].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Size in SQFT].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Store Type">
+                                <HierarchyInfo name="[Store Type]">
                                     <UName name="[Store Type].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store Type].[MEMBER_CAPTION]"/>
                                     <LName name="[Store Type].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Store Type].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Type].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Time].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Time].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Promotion Media">
+                                <HierarchyInfo name="[Promotion Media]">
                                     <UName name="[Promotion Media].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Promotion Media].[MEMBER_CAPTION]"/>
                                     <LName name="[Promotion Media].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Promotion Media].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Promotion Media].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Promotions">
+                                <HierarchyInfo name="[Promotions]">
                                     <UName name="[Promotions].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Promotions].[MEMBER_CAPTION]"/>
                                     <LName name="[Promotions].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Promotions].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Promotions].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Education Level">
+                                <HierarchyInfo name="[Education Level]">
                                     <UName name="[Education Level].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Education Level].[MEMBER_CAPTION]"/>
                                     <LName name="[Education Level].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Education Level].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Education Level].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Gender].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Gender].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Marital Status].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Marital Status].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Yearly Income">
+                                <HierarchyInfo name="[Yearly Income]">
                                     <UName name="[Yearly Income].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Yearly Income].[MEMBER_CAPTION]"/>
                                     <LName name="[Yearly Income].[LEVEL_UNIQUE_NAME]"/>
@@ -51114,25 +51116,27 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Product].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Product].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Customers].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Customers].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -51141,7 +51145,7 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="SlicerAxis">
-                                <HierarchyInfo name="Store">
+                                <HierarchyInfo name="[Store]">
                                     <UName name="[Store].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store].[MEMBER_CAPTION]"/>
                                     <LName name="[Store].[LEVEL_UNIQUE_NAME]"/>
@@ -51155,56 +51159,56 @@
                                     <LNum name="[Store Size in SQFT].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Size in SQFT].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Store Type">
+                                <HierarchyInfo name="[Store Type]">
                                     <UName name="[Store Type].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store Type].[MEMBER_CAPTION]"/>
                                     <LName name="[Store Type].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Store Type].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Type].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Time].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Time].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Promotion Media">
+                                <HierarchyInfo name="[Promotion Media]">
                                     <UName name="[Promotion Media].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Promotion Media].[MEMBER_CAPTION]"/>
                                     <LName name="[Promotion Media].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Promotion Media].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Promotion Media].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Promotions">
+                                <HierarchyInfo name="[Promotions]">
                                     <UName name="[Promotions].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Promotions].[MEMBER_CAPTION]"/>
                                     <LName name="[Promotions].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Promotions].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Promotions].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Education Level">
+                                <HierarchyInfo name="[Education Level]">
                                     <UName name="[Education Level].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Education Level].[MEMBER_CAPTION]"/>
                                     <LName name="[Education Level].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Education Level].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Education Level].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Gender].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Gender].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Marital Status].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Marital Status].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Yearly Income">
+                                <HierarchyInfo name="[Yearly Income]">
                                     <UName name="[Yearly Income].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Yearly Income].[MEMBER_CAPTION]"/>
                                     <LName name="[Yearly Income].[LEVEL_UNIQUE_NAME]"/>
@@ -63014,8 +63018,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -63186,25 +63190,27 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Store Type">
+                                <HierarchyInfo name="[Store Type]">
                                     <UName name="[Store Type].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store Type].[MEMBER_CAPTION]"/>
                                     <LName name="[Store Type].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Store Type].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Type].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Education Level">
+                                <HierarchyInfo name="[Education Level]">
                                     <UName name="[Education Level].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Education Level].[MEMBER_CAPTION]"/>
                                     <LName name="[Education Level].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Education Level].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Education Level].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -63598,8 +63604,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -63637,8 +63643,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -63809,18 +63815,20 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Measures].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Measures].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -63829,21 +63837,21 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Education Level">
+                                <HierarchyInfo name="[Education Level]">
                                     <UName name="[Education Level].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Education Level].[MEMBER_CAPTION]"/>
                                     <LName name="[Education Level].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Education Level].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Education Level].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Time].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Time].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
@@ -73462,8 +73470,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -73501,8 +73509,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -73673,18 +73681,20 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Measures].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Measures].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
@@ -74148,8 +74158,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -74187,8 +74197,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -74359,18 +74369,20 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Customers].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Customers].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -74589,8 +74601,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -74628,8 +74640,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -74800,11 +74812,13 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -74813,14 +74827,14 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Gender].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Gender].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -75073,8 +75087,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -75112,8 +75126,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -75284,11 +75298,13 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -75374,8 +75390,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -75413,8 +75429,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -75585,18 +75601,20 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Measures].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Measures].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
@@ -75605,21 +75623,21 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Store Type">
+                                <HierarchyInfo name="[Store Type]">
                                     <UName name="[Store Type].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store Type].[MEMBER_CAPTION]"/>
                                     <LName name="[Store Type].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Store Type].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Type].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Time].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Time].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Education Level">
+                                <HierarchyInfo name="[Education Level]">
                                     <UName name="[Education Level].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Education Level].[MEMBER_CAPTION]"/>
                                     <LName name="[Education Level].[LEVEL_UNIQUE_NAME]"/>
@@ -76730,8 +76748,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -76769,8 +76787,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -76941,11 +76959,13 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -76954,21 +76974,21 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Customers].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Customers].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Gender].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Gender].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -77263,8 +77283,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -77302,8 +77322,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -77474,11 +77494,13 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -77487,7 +77509,7 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
@@ -77544,8 +77566,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -77584,8 +77606,8 @@
     SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:XxxExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root
                     xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset"
                     xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception"
@@ -77821,11 +77843,13 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -77834,21 +77858,21 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Store">
+                                <HierarchyInfo name="[Store]">
                                     <UName name="[Store].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store].[MEMBER_CAPTION]"/>
                                     <LName name="[Store].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Store].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Marital Status].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Marital Status].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
@@ -77864,56 +77888,56 @@
                                     <LNum name="[Store Size in SQFT].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Size in SQFT].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Store Type">
+                                <HierarchyInfo name="[Store Type]">
                                     <UName name="[Store Type].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store Type].[MEMBER_CAPTION]"/>
                                     <LName name="[Store Type].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Store Type].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Type].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Product].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Product].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Promotion Media">
+                                <HierarchyInfo name="[Promotion Media]">
                                     <UName name="[Promotion Media].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Promotion Media].[MEMBER_CAPTION]"/>
                                     <LName name="[Promotion Media].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Promotion Media].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Promotion Media].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Promotions">
+                                <HierarchyInfo name="[Promotions]">
                                     <UName name="[Promotions].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Promotions].[MEMBER_CAPTION]"/>
                                     <LName name="[Promotions].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Promotions].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Promotions].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Customers].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Customers].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Education Level">
+                                <HierarchyInfo name="[Education Level]">
                                     <UName name="[Education Level].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Education Level].[MEMBER_CAPTION]"/>
                                     <LName name="[Education Level].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Education Level].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Education Level].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Gender].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Gender].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Yearly Income">
+                                <HierarchyInfo name="[Yearly Income]">
                                     <UName name="[Yearly Income].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Yearly Income].[MEMBER_CAPTION]"/>
                                     <LName name="[Yearly Income].[LEVEL_UNIQUE_NAME]"/>
@@ -82385,8 +82409,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:XxxExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -82424,8 +82448,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -82596,25 +82620,27 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Customers].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Customers].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Product].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Product].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -85724,8 +85750,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -85763,8 +85789,8 @@
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -85935,6 +85961,8 @@
                         <CubeInfo>
                             <Cube>
                                 <CubeName>HR</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
@@ -85951,7 +85979,7 @@
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -86779,8 +86807,8 @@
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -86818,8 +86846,8 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -86990,28 +87018,30 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                         <CubeInfo>
                             <Cube>
                                 <CubeName>HR</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Position">
-                                    <UName name="[Position].[MEMBER_UNIQUE_NAME]"/>
-                                    <Caption name="[Position].[MEMBER_CAPTION]"/>
-                                    <LName name="[Position].[LEVEL_UNIQUE_NAME]"/>
-                                    <LNum name="[Position].[LEVEL_NUMBER]"/>
-                                    <DisplayInfo name="[Position].[DISPLAY_INFO]"/>
+                                <HierarchyInfo name="[Position]">
+                                    <UName name="[Position].[MEMBER_UNIQUE_NAME]" type="xsd:string"/>
+                                    <Caption name="[Position].[MEMBER_CAPTION]" type="xsd:string"/>
+                                    <LName name="[Position].[LEVEL_UNIQUE_NAME]" type="xsd:string"/>
+                                    <LNum name="[Position].[LEVEL_NUMBER]" type="xsd:unsignedInt"/>
+                                    <DisplayInfo name="[Position].[DISPLAY_INFO]" type="xsd:unsignedInt"/>
                                     <PARENT_LEVEL name="[Position].[PARENT_LEVEL]" type="xsd:unsignedInt"/>
                                     <CHILDREN_CARDINALITY name="[Position].[CHILDREN_CARDINALITY]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Position].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Measures">
-                                    <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
-                                    <Caption name="[Measures].[MEMBER_CAPTION]"/>
-                                    <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
-                                    <LNum name="[Measures].[LEVEL_NUMBER]"/>
-                                    <DisplayInfo name="[Measures].[DISPLAY_INFO]"/>
+                                <HierarchyInfo name="[Measures]">
+                                    <UName name="[Measures].[MEMBER_UNIQUE_NAME]" type="xsd:string"/>
+                                    <Caption name="[Measures].[MEMBER_CAPTION]" type="xsd:string"/>
+                                    <LName name="[Measures].[LEVEL_UNIQUE_NAME]" type="xsd:string"/>
+                                    <LNum name="[Measures].[LEVEL_NUMBER]" type="xsd:unsignedInt"/>
+                                    <DisplayInfo name="[Measures].[DISPLAY_INFO]" type="xsd:unsignedInt"/>
                                     <PARENT_LEVEL name="[Measures].[PARENT_LEVEL]" type="xsd:unsignedInt"/>
                                     <CHILDREN_CARDINALITY name="[Measures].[CHILDREN_CARDINALITY]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Measures].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
@@ -87021,15 +87051,15 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                         </AxesInfo>
                         <CellInfo>
                             <Value name="VALUE"/>
-                            <FormatString name="FORMAT_STRING"/>
-                            <Language name="LANGUAGE"/>
+                            <FormatString name="FORMAT_STRING" type="xsd:string"/>
+                            <Language name="LANGUAGE" type="xsd:unsignedInt"/>
                         </CellInfo>
                     </OlapInfo>
                     <Axes>
                         <Axis name="Axis0">
                             <Tuples>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t2]</UName>
                                         <Caption>COG_OQP_INT_t2</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87040,7 +87070,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t1]</UName>
                                         <Caption>COG_OQP_INT_t1</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87051,7 +87081,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t2]</UName>
                                         <Caption>COG_OQP_INT_t2</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87062,7 +87092,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t1]</UName>
                                         <Caption>COG_OQP_INT_t1</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87073,7 +87103,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t2]</UName>
                                         <Caption>COG_OQP_INT_t2</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87084,7 +87114,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Full Time Staf]</UName>
                                         <Caption>Store Full Time Staf</Caption>
                                         <LName>[Position].[Management Role]</LName>
@@ -87096,7 +87126,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Full Time Staf].[Store Information Systems]</UName>
                                         <Caption>Store Information Systems</Caption>
                                         <LName>[Position].[Position Title]</LName>
@@ -87108,7 +87138,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Full Time Staf].[Store Permanent Checker]</UName>
                                         <Caption>Store Permanent Checker</Caption>
                                         <LName>[Position].[Position Title]</LName>
@@ -87120,7 +87150,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Full Time Staf].[Store Temporary Checker]</UName>
                                         <Caption>Store Temporary Checker</Caption>
                                         <LName>[Position].[Position Title]</LName>
@@ -87132,7 +87162,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Full Time Staf].[Store Permanent Stocker]</UName>
                                         <Caption>Store Permanent Stocker</Caption>
                                         <LName>[Position].[Position Title]</LName>
@@ -87144,7 +87174,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Full Time Staf].[Store Permanent Butcher]</UName>
                                         <Caption>Store Permanent Butcher</Caption>
                                         <LName>[Position].[Position Title]</LName>
@@ -87156,7 +87186,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t1]</UName>
                                         <Caption>COG_OQP_INT_t1</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87167,7 +87197,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Full Time Staf]</UName>
                                         <Caption>Store Full Time Staf</Caption>
                                         <LName>[Position].[Management Role]</LName>
@@ -87179,7 +87209,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t2]</UName>
                                         <Caption>COG_OQP_INT_t2</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87190,7 +87220,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Management]</UName>
                                         <Caption>Store Management</Caption>
                                         <LName>[Position].[Management Role]</LName>
@@ -87202,7 +87232,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Management].[Store Manager]</UName>
                                         <Caption>Store Manager</Caption>
                                         <LName>[Position].[Position Title]</LName>
@@ -87214,7 +87244,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Management].[Store Assistant Manager]</UName>
                                         <Caption>Store Assistant Manager</Caption>
                                         <LName>[Position].[Position Title]</LName>
@@ -87226,7 +87256,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Management].[Store Shift Supervisor]</UName>
                                         <Caption>Store Shift Supervisor</Caption>
                                         <LName>[Position].[Position Title]</LName>
@@ -87238,7 +87268,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t1]</UName>
                                         <Caption>COG_OQP_INT_t1</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87249,7 +87279,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Management]</UName>
                                         <Caption>Store Management</Caption>
                                         <LName>[Position].[Management Role]</LName>
@@ -87261,7 +87291,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t2]</UName>
                                         <Caption>COG_OQP_INT_t2</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87272,7 +87302,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Temp Staff]</UName>
                                         <Caption>Store Temp Staff</Caption>
                                         <LName>[Position].[Management Role]</LName>
@@ -87284,7 +87314,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Temp Staff].[Store Temporary Stocker]</UName>
                                         <Caption>Store Temporary Stocker</Caption>
                                         <LName>[Position].[Position Title]</LName>
@@ -87296,7 +87326,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_INT_t1]</UName>
                                         <Caption>COG_OQP_INT_t1</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87307,7 +87337,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[Store Temp Staff]</UName>
                                         <Caption>Store Temp Staff</Caption>
                                         <LName>[Position].[Management Role]</LName>
@@ -87319,7 +87349,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Position">
+                                    <Member Hierarchy="[Position]">
                                         <UName>[Position].[COG_OQP_USR_aggregate(Management Role)]</UName>
                                         <Caption>COG_OQP_USR_aggregate(Management Role)</Caption>
                                         <LName>[Position].[(All)]</LName>
@@ -87334,7 +87364,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                         <Axis name="Axis1">
                             <Tuples>
                                 <Tuple>
-                                    <Member Hierarchy="Measures">
+                                    <Member Hierarchy="[Measures]">
                                         <UName>[Measures].[COG_OQP_USR_Count]</UName>
                                         <Caption>COG_OQP_USR_Count</Caption>
                                         <LName>[Measures].[MeasuresLevel]</LName>
@@ -87345,7 +87375,7 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                     </Member>
                                 </Tuple>
                                 <Tuple>
-                                    <Member Hierarchy="Measures">
+                                    <Member Hierarchy="[Measures]">
                                         <UName>[Measures].[COG_OQP_INT_am1]</UName>
                                         <Caption>COG_OQP_INT_am1</Caption>
                                         <LName>[Measures].[MeasuresLevel]</LName>
@@ -87355,11 +87385,6 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                                         <CHILDREN_CARDINALITY>0</CHILDREN_CARDINALITY>
                                     </Member>
                                 </Tuple>
-                            </Tuples>
-                        </Axis>
-                        <Axis name="SlicerAxis">
-                            <Tuples>
-                                <Tuple/>
                             </Tuples>
                         </Axis>
                     </Axes>
@@ -87568,10 +87593,13 @@ WITH MEMBER [Position].[COG_OQP_USR_aggregate(Management Role)] AS ' SUM( {[Posi
                             <Value xsi:type="xsd:double">1680</Value>
                             <FormatString>#,#</FormatString>
                         </Cell>
+                        <Cell CellOrdinal="51">
+                            <FormatString>#,#</FormatString>
+                        </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -87610,8 +87638,8 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -87782,11 +87810,13 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Store Type">
+                                <HierarchyInfo name="[Store Type]">
                                     <UName name="[Store Type].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store Type].[MEMBER_CAPTION]"/>
                                     <LName name="[Store Type].[LEVEL_UNIQUE_NAME]"/>
@@ -87796,7 +87826,7 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                                     <CHILDREN_CARDINALITY name="[Store Type].[CHILDREN_CARDINALITY]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Store Type].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -87808,7 +87838,7 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
@@ -91057,8 +91087,8 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -91096,8 +91126,8 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -91268,11 +91298,13 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -91281,21 +91313,21 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Store">
+                                <HierarchyInfo name="[Store]">
                                     <UName name="[Store].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store].[MEMBER_CAPTION]"/>
                                     <LName name="[Store].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Store].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Gender].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Gender].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
@@ -91304,7 +91336,7 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis2">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -91682,8 +91714,8 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -91720,8 +91752,8 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -91892,11 +91924,13 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -91905,21 +91939,21 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Store">
+                                <HierarchyInfo name="[Store]">
                                     <UName name="[Store].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store].[MEMBER_CAPTION]"/>
                                     <LName name="[Store].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Store].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Gender].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Gender].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
@@ -91928,7 +91962,7 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis2">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -92306,8 +92340,8 @@ WITH MEMBER [Time].[Time].[COG_OQP_USR_aggregate(Year)] AS ' IIF( [Measures].CUR
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -92344,8 +92378,8 @@ WITH MEMBER [Time].[Time].[COG_OQP_INT_umg1] AS ' COUNT( [COG_OQP_INT_s1], EXCLU
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -92516,18 +92550,20 @@ WITH MEMBER [Time].[Time].[COG_OQP_INT_umg1] AS ' COUNT( [COG_OQP_INT_s1], EXCLU
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Measures].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Measures].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
@@ -92536,21 +92572,21 @@ WITH MEMBER [Time].[Time].[COG_OQP_INT_umg1] AS ' COUNT( [COG_OQP_INT_s1], EXCLU
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Product].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Product].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Time].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Time].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Education Level">
+                                <HierarchyInfo name="[Education Level]">
                                     <UName name="[Education Level].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Education Level].[MEMBER_CAPTION]"/>
                                     <LName name="[Education Level].[LEVEL_UNIQUE_NAME]"/>
@@ -99108,8 +99144,8 @@ WITH MEMBER [Time].[Time].[COG_OQP_INT_umg1] AS ' COUNT( [COG_OQP_INT_s1], EXCLU
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -99147,8 +99183,8 @@ WITH MEMBER [Measures].[COG_OQP_USR_Unit Sales] AS ' [Measures].[COG_OQP_INT_m1]
     SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:XxxExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root
                     xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset"
                     xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception"
@@ -99384,11 +99420,13 @@ WITH MEMBER [Measures].[COG_OQP_USR_Unit Sales] AS ' [Measures].[COG_OQP_INT_m1]
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -99397,14 +99435,14 @@ WITH MEMBER [Measures].[COG_OQP_USR_Unit Sales] AS ' [Measures].[COG_OQP_INT_m1]
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Measures].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Measures].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
@@ -99413,7 +99451,7 @@ WITH MEMBER [Measures].[COG_OQP_USR_Unit Sales] AS ' [Measures].[COG_OQP_INT_m1]
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="SlicerAxis">
-                                <HierarchyInfo name="Store">
+                                <HierarchyInfo name="[Store]">
                                     <UName name="[Store].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store].[MEMBER_CAPTION]"/>
                                     <LName name="[Store].[LEVEL_UNIQUE_NAME]"/>
@@ -99427,56 +99465,56 @@ WITH MEMBER [Measures].[COG_OQP_USR_Unit Sales] AS ' [Measures].[COG_OQP_INT_m1]
                                     <LNum name="[Store Size in SQFT].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Size in SQFT].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Store Type">
+                                <HierarchyInfo name="[Store Type]">
                                     <UName name="[Store Type].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store Type].[MEMBER_CAPTION]"/>
                                     <LName name="[Store Type].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Store Type].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Store Type].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Time].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Time].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Promotion Media">
+                                <HierarchyInfo name="[Promotion Media]">
                                     <UName name="[Promotion Media].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Promotion Media].[MEMBER_CAPTION]"/>
                                     <LName name="[Promotion Media].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Promotion Media].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Promotion Media].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Promotions">
+                                <HierarchyInfo name="[Promotions]">
                                     <UName name="[Promotions].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Promotions].[MEMBER_CAPTION]"/>
                                     <LName name="[Promotions].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Promotions].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Promotions].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Education Level">
+                                <HierarchyInfo name="[Education Level]">
                                     <UName name="[Education Level].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Education Level].[MEMBER_CAPTION]"/>
                                     <LName name="[Education Level].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Education Level].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Education Level].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Gender].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Gender].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Marital Status].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Marital Status].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Yearly Income">
+                                <HierarchyInfo name="[Yearly Income]">
                                     <UName name="[Yearly Income].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Yearly Income].[MEMBER_CAPTION]"/>
                                     <LName name="[Yearly Income].[LEVEL_UNIQUE_NAME]"/>
@@ -100389,8 +100427,8 @@ WITH MEMBER [Measures].[COG_OQP_USR_Unit Sales] AS ' [Measures].[COG_OQP_INT_m1]
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:XxxExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 			
@@ -100428,8 +100466,8 @@ WITH MEMBER [Customers].[COG_OQP_USR_Aggregate(TC0)] AS ' IIF( [Measures].CURREN
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -100600,18 +100638,20 @@ WITH MEMBER [Customers].[COG_OQP_USR_Aggregate(TC0)] AS ' IIF( [Measures].CURREN
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Measures].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Measures].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -100620,7 +100660,7 @@ WITH MEMBER [Customers].[COG_OQP_USR_Aggregate(TC0)] AS ' IIF( [Measures].CURREN
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
@@ -101818,8 +101858,8 @@ WITH MEMBER [Customers].[COG_OQP_USR_Aggregate(TC0)] AS ' IIF( [Measures].CURREN
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -101856,8 +101896,8 @@ SELECT CROSSJOIN( CROSSJOIN( GENERATE( INTERSECT( BOTTOMCOUNT( filter( {[Custome
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -102028,25 +102068,27 @@ SELECT CROSSJOIN( CROSSJOIN( GENERATE( INTERSECT( BOTTOMCOUNT( filter( {[Custome
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Customers].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Customers].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
                                     <LNum name="[Product].[LEVEL_NUMBER]"/>
                                     <DisplayInfo name="[Product].[DISPLAY_INFO]"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -108236,8 +108278,8 @@ SELECT CROSSJOIN( CROSSJOIN( GENERATE( INTERSECT( BOTTOMCOUNT( filter( {[Custome
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -108274,8 +108316,8 @@ WITH MEMBER [Promotion Media].[COG_OQP_INT_m2] AS 'AGGREGATE(FILTER(DESCENDANTS(
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -108446,11 +108488,13 @@ WITH MEMBER [Promotion Media].[COG_OQP_INT_m2] AS 'AGGREGATE(FILTER(DESCENDANTS(
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Store">
+                                <HierarchyInfo name="[Store]">
                                     <UName name="[Store].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store].[MEMBER_CAPTION]"/>
                                     <LName name="[Store].[LEVEL_UNIQUE_NAME]"/>
@@ -108460,7 +108504,7 @@ WITH MEMBER [Promotion Media].[COG_OQP_INT_m2] AS 'AGGREGATE(FILTER(DESCENDANTS(
                                     <CHILDREN_CARDINALITY name="[Store].[CHILDREN_CARDINALITY]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Store].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
@@ -108470,7 +108514,7 @@ WITH MEMBER [Promotion Media].[COG_OQP_INT_m2] AS 'AGGREGATE(FILTER(DESCENDANTS(
                                     <CHILDREN_CARDINALITY name="[Time].[CHILDREN_CARDINALITY]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Time].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Product">
+                                <HierarchyInfo name="[Product]">
                                     <UName name="[Product].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Product].[MEMBER_CAPTION]"/>
                                     <LName name="[Product].[LEVEL_UNIQUE_NAME]"/>
@@ -108480,7 +108524,7 @@ WITH MEMBER [Promotion Media].[COG_OQP_INT_m2] AS 'AGGREGATE(FILTER(DESCENDANTS(
                                     <CHILDREN_CARDINALITY name="[Product].[CHILDREN_CARDINALITY]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Product].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Yearly Income">
+                                <HierarchyInfo name="[Yearly Income]">
                                     <UName name="[Yearly Income].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Yearly Income].[MEMBER_CAPTION]"/>
                                     <LName name="[Yearly Income].[LEVEL_UNIQUE_NAME]"/>
@@ -108490,7 +108534,7 @@ WITH MEMBER [Promotion Media].[COG_OQP_INT_m2] AS 'AGGREGATE(FILTER(DESCENDANTS(
                                     <CHILDREN_CARDINALITY name="[Yearly Income].[CHILDREN_CARDINALITY]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Yearly Income].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
@@ -108500,7 +108544,7 @@ WITH MEMBER [Promotion Media].[COG_OQP_INT_m2] AS 'AGGREGATE(FILTER(DESCENDANTS(
                                     <CHILDREN_CARDINALITY name="[Customers].[CHILDREN_CARDINALITY]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Customers].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
@@ -108510,7 +108554,7 @@ WITH MEMBER [Promotion Media].[COG_OQP_INT_m2] AS 'AGGREGATE(FILTER(DESCENDANTS(
                                     <CHILDREN_CARDINALITY name="[Gender].[CHILDREN_CARDINALITY]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Gender].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -109117,8 +109161,8 @@ WITH MEMBER [Promotion Media].[COG_OQP_INT_m2] AS 'AGGREGATE(FILTER(DESCENDANTS(
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -109160,8 +109204,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -109332,11 +109376,13 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -109347,7 +109393,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Store">
+                                <HierarchyInfo name="[Store]">
                                     <UName name="[Store].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store].[MEMBER_CAPTION]"/>
                                     <LName name="[Store].[LEVEL_UNIQUE_NAME]"/>
@@ -109356,7 +109402,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                     <PARENT_LEVEL name="[Store].[PARENT_LEVEL]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Store].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
@@ -110039,8 +110085,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -110085,8 +110131,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -110257,11 +110303,13 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -110272,7 +110320,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Customers">
+                                <HierarchyInfo name="[Customers]">
                                     <UName name="[Customers].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Customers].[MEMBER_CAPTION]"/>
                                     <LName name="[Customers].[LEVEL_UNIQUE_NAME]"/>
@@ -110401,8 +110449,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -110444,8 +110492,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -110616,11 +110664,13 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -110631,7 +110681,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Store">
+                                <HierarchyInfo name="[Store]">
                                     <UName name="[Store].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Store].[MEMBER_CAPTION]"/>
                                     <LName name="[Store].[LEVEL_UNIQUE_NAME]"/>
@@ -110920,8 +110970,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -110961,8 +111011,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -111133,11 +111183,13 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -111148,7 +111200,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
@@ -111223,8 +111275,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -111266,8 +111318,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -111438,11 +111490,13 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -111453,7 +111507,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
@@ -111462,7 +111516,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                     <PARENT_LEVEL name="[Gender].[PARENT_LEVEL]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Gender].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
@@ -111603,8 +111657,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -111647,8 +111701,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -111819,11 +111873,13 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -111834,7 +111890,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
@@ -111843,7 +111899,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                     <PARENT_LEVEL name="[Gender].[PARENT_LEVEL]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Gender].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
@@ -111854,7 +111910,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis2">
-                                <HierarchyInfo name="Time">
+                                <HierarchyInfo name="[Time]">
                                     <UName name="[Time].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Time].[MEMBER_CAPTION]"/>
                                     <LName name="[Time].[LEVEL_UNIQUE_NAME]"/>
@@ -112009,8 +112065,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -112052,8 +112108,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -112224,11 +112280,13 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -112239,7 +112297,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
@@ -112248,7 +112306,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                     <PARENT_LEVEL name="[Gender].[PARENT_LEVEL]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Gender].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
@@ -112389,8 +112447,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -112434,8 +112492,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -112606,11 +112664,13 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -112621,7 +112681,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
@@ -112630,7 +112690,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                     <PARENT_LEVEL name="[Gender].[PARENT_LEVEL]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Gender].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
@@ -112723,8 +112783,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>
@@ -112768,8 +112828,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
 <SOAP-ENV:Envelope SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
     <SOAP-ENV:Header/>
     <SOAP-ENV:Body>
-        <cxmla:ExecuteResponse xmlns:cxmla="urn:schemas-microsoft-com:xml-analysis">
-            <cxmla:return>
+        <ExecuteResponse xmlns="urn:schemas-microsoft-com:xml-analysis">
+            <return>
                 <root xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:EX="urn:schemas-microsoft-com:xml-analysis:exception" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                     <xsd:schema elementFormDefault="qualified" targetNamespace="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns="urn:schemas-microsoft-com:xml-analysis:mddataset" xmlns:sql="urn:schemas-microsoft-com:xml-sql" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
                         <xsd:complexType name="MemberType">
@@ -112940,11 +113000,13 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         <CubeInfo>
                             <Cube>
                                 <CubeName>Sales</CubeName>
+                                <LastDataUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastDataUpdate>
+                                <LastSchemaUpdate xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">xxxx-xx-xxTxx:xx:xx</LastSchemaUpdate>
                             </Cube>
                         </CubeInfo>
                         <AxesInfo>
                             <AxisInfo name="Axis0">
-                                <HierarchyInfo name="Measures">
+                                <HierarchyInfo name="[Measures]">
                                     <UName name="[Measures].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Measures].[MEMBER_CAPTION]"/>
                                     <LName name="[Measures].[LEVEL_UNIQUE_NAME]"/>
@@ -112955,7 +113017,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                 </HierarchyInfo>
                             </AxisInfo>
                             <AxisInfo name="Axis1">
-                                <HierarchyInfo name="Gender">
+                                <HierarchyInfo name="[Gender]">
                                     <UName name="[Gender].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Gender].[MEMBER_CAPTION]"/>
                                     <LName name="[Gender].[LEVEL_UNIQUE_NAME]"/>
@@ -112964,7 +113026,7 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                                     <PARENT_LEVEL name="[Gender].[PARENT_LEVEL]" type="xsd:unsignedInt"/>
                                     <PARENT_UNIQUE_NAME name="[Gender].[PARENT_UNIQUE_NAME]" type="xsd:string"/>
                                 </HierarchyInfo>
-                                <HierarchyInfo name="Marital Status">
+                                <HierarchyInfo name="[Marital Status]">
                                     <UName name="[Marital Status].[MEMBER_UNIQUE_NAME]"/>
                                     <Caption name="[Marital Status].[MEMBER_CAPTION]"/>
                                     <LName name="[Marital Status].[LEVEL_UNIQUE_NAME]"/>
@@ -113173,8 +113235,8 @@ FROM [Sales]  CELL PROPERTIES VALUE, FORMAT_STRING         </Statement>
                         </Cell>
                     </CellData>
                 </root>
-            </cxmla:return>
-        </cxmla:ExecuteResponse>
+            </return>
+        </ExecuteResponse>
     </SOAP-ENV:Body>
 </SOAP-ENV:Envelope>
 ]]>

@@ -5,13 +5,14 @@
 * You must accept the terms of that agreement to use this software.
 *
 * Copyright (c) 2002-2017 Hitachi Vantara..  All rights reserved.
+* Copyright (C) 2025 Sergei Semenkov
 */
 
 package mondrian.util;
 
 import mondrian.olap.MondrianProperties;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Logger;
 
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -114,11 +115,11 @@ public abstract class AbstractMemoryMonitor
     public boolean addListener(Listener listener, int percentage) {
         getLogger().info("addListener enter");
         try {
-/*
+
             // Should this listener being added be immediately
             // notified that memory is short.
             boolean notifyNow = (usagePercentage() >= percentage);
-*/
+
 
             final long newThreshold = convertPercentageToThreshold(percentage);
             Entry e = new Entry(listener, newThreshold);
@@ -152,12 +153,12 @@ public abstract class AbstractMemoryMonitor
                     notifyNewLowThreshold(lowThreshold);
                 }
             }
-/*
+
             if (notifyNow) {
                 listener.memoryUsageNotification(
                     getUsedMemory(), getMaxMemory());
             }
-*/
+
             return true;
         } finally {
             getLogger().info("addListener exit");
@@ -167,11 +168,11 @@ public abstract class AbstractMemoryMonitor
     public void updateListenerThreshold(Listener listener, int percentage) {
         getLogger().info("updateListenerThreshold enter");
         try {
-/*
+
             // Should this listener being added be immediately
             // notified that memory is short.
             boolean notifyNow = (usagePercentage() >= percentage);
-*/
+
 
             final long newThreshold = convertPercentageToThreshold(percentage);
 
@@ -210,12 +211,11 @@ public abstract class AbstractMemoryMonitor
                 }
             }
 
-/*
+
             if (notifyNow) {
                 listener.memoryUsageNotification(
                     getUsedMemory(), getMaxMemory());
             }
-*/
         } finally {
             getLogger().info("updateListenerThreshold exit");
         }
@@ -244,6 +244,7 @@ public abstract class AbstractMemoryMonitor
                     notifyNewLowThreshold(lowThreshold);
                 }
             }
+
             return result;
         } finally {
             getLogger().info("removeListener exit");
